@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse laptops, desktop computers and accessories at Computer Store.">
+    <title>Computer Store | Find your next computer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#" aria-label="Computer Store home">
+                <span class="brand-icon">⌘</span>
+                <span>Computer<span class="brand-accent">Store</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#shop">Shop</a>
+                <a href="#why-us">Why us</a>
+            </nav>
+            <button class="cart-button" id="openCartButton" type="button" aria-label="Open shopping cart">
+                <span aria-hidden="true">🛒</span>
+                <span>Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">TECH THAT WORKS FOR YOU</p>
+                <h1>Find the right computer<br><span>for what comes next.</span></h1>
+                <p class="hero-copy">Explore dependable laptops, powerful desktop PCs and everyday accessories.</p>
+                <a class="primary-link" href="#shop">Explore products <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="hero-orbit orbit-one"></div>
+                <div class="hero-orbit orbit-two"></div>
+                <div class="hero-laptop">
+                    <div class="laptop-screen"><span>CS.</span></div>
+                    <div class="laptop-base"></div>
+                </div>
+                <div class="floating-chip">PERFORMANCE<br><strong>MEETS VALUE</strong></div>
+            </div>
+        </section>
+
+        <section class="shop-section" id="shop">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">OUR COLLECTION</p>
+                    <h2>Shop computers & accessories</h2>
+                </div>
+                <p class="muted" id="resultCount" aria-live="polite"></p>
+            </div>
+
+            <div class="toolbar">
+                <label class="search-field">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="searchInput" type="search" placeholder="Search products..." autocomplete="off">
+                </label>
+                <label class="select-label">
+                    <span class="visually-hidden">Sort products</span>
+                    <select id="sortSelect">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: low to high</option>
+                        <option value="price-high">Price: high to low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="category-list" id="categoryList" aria-label="Product categories">
+                <button class="category-button active" data-category="All" type="button">All products</button>
+                <button class="category-button" data-category="Laptop" type="button">Laptops</button>
+                <button class="category-button" data-category="Desktop" type="button">Desktop PCs</button>
+                <button class="category-button" data-category="Accessory" type="button">Accessories</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+            <div class="empty-state hidden" id="emptyState">
+                <span class="empty-icon" aria-hidden="true">⌕</span>
+                <h3>No products found</h3>
+                <p>Try another search term or choose a different category.</p>
+                <button class="secondary-button" id="clearFiltersButton" type="button">Clear filters</button>
+            </div>
+        </section>
+
+        <section class="why-section" id="why-us">
+            <p class="eyebrow">A BETTER WAY TO SHOP</p>
+            <h2>Technology, made simpler.</h2>
+            <div class="benefit-grid">
+                <article class="benefit-card"><span>✓</span><h3>Clear product details</h3><p>Compare the essentials before you decide.</p></article>
+                <article class="benefit-card"><span>◇</span><h3>Useful choices</h3><p>Products for work, study, creativity and play.</p></article>
+                <article class="benefit-card"><span>♡</span><h3>Easy shopping</h3><p>Keep your selected items together in one cart.</p></article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="#"><span class="brand-icon">⌘</span><span>Computer<span class="brand-accent">Store</span></span></a>
+        <p>Demo storefront project · Prices shown in CHF</p>
+        <p>© <span id="currentYear"></span> Computer Store</p>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
+        <div class="drawer-header">
+            <div><p class="eyebrow">YOUR SELECTION</p><h2 id="cartTitle">Shopping cart</h2></div>
+            <button class="icon-button" id="closeCartButton" type="button" aria-label="Close cart">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-empty" id="cartEmpty"><span>🛒</span><h3>Your cart is empty</h3><p>Add a product to get started.</p></div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">CHF 0.00</strong></div>
+            <p class="cart-note">Demo checkout only. No payment will be taken.</p>
+            <button class="checkout-button" id="checkoutButton" type="button">Continue to checkout</button>
+            <button class="text-button" id="clearCartButton" type="button">Clear cart</button>
+        </div>
+    </aside>
+
+    <dialog class="product-dialog" id="productDialog">
+        <button class="dialog-close icon-button" id="closeProductDialog" type="button" aria-label="Close product details">×</button>
+        <div id="productDialogContent"></div>
+    </dialog>
+
+    <dialog class="checkout-dialog" id="checkoutDialog">
+        <button class="dialog-close icon-button" id="closeCheckoutDialog" type="button" aria-label="Close checkout">×</button>
+        <div class="checkout-content">
+            <p class="eyebrow">DEMO CHECKOUT</p>
+            <h2>Complete your order</h2>
+            <p class="muted">This is a frontend demonstration. It does not process payments or send orders.</p>
+            <form id="checkoutForm">
+                <label>Full name<input name="name" type="text" required autocomplete="name" placeholder="Your name"></label>
+                <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+                <label>Delivery address<textarea name="address" rows="3" required autocomplete="street-address" placeholder="Street, postal code and city"></textarea></label>
+                <div class="checkout-total"><span>Order total</span><strong id="checkoutTotal">CHF 0.00</strong></div>
+                <button class="checkout-button" type="submit">Place demo order</button>
+            </form>
+        </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
